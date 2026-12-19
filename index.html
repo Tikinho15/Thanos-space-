@@ -47,10 +47,14 @@ input{width:100%;padding:12px;margin:6px 0;background:#0e0b18;border:1px solid #
 <div class="card">Presenças<br><h2 id="totalPresencas">0</h2></div>
 </div>
 </section>
-<section id="funcionarios" class="page">
-<h2>Cadastro de funcionários</h2>
-<input id="nome" placeholder="Nome do funcionário">
+<section id="funcionarios" class="<input id="nome" placeholder="Nome completo">
 <input id="cargo" placeholder="Cargo">
+<input id="cpf" placeholder="CPF">
+<input id="rg" placeholder="RG">
+<input id="nascimento" type="date">
+<input id="telefone" placeholder="Telefone">
+<input id="endereco" placeholder="Endereço completo">
+<input id="pix" placeholder="Chave PIX">
 <button class="action" onclick="add('funcionarios','nome','cargo')">Cadastrar funcionário</button>
 <div id="listaFuncionarios"></div>
 </section>
@@ -85,13 +89,25 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 }
 function get(k){return JSON.parse(localStorage.getItem(k)||'[]')}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function add(tipo,a,b){
-let x=document.getElementById(a),y=document.getElementById(b);
-if(!x.value.trim())return alert('Preencha o nome');
-let arr=get(tipo);
-arr.push({nome:x.value,detalhe:y.value});
-save(tipo,arr);x.value='';y.value='';render();
+function save(k,v){localStorage.setItem(k,JSON.stringify(function addFuncionario(){
+  const campos = ['nome','cargo','cpf','rg','nascimento','telefone','endereco','pix'];
+  const pessoa = {};
+
+  for (const id of campos) {
+    pessoa[id] = document.getElementById(id).value.trim();
+  }
+
+  if (!pessoa.nome || !pessoa.cpf) {
+    return alert('Preencha nome e CPF.');
+  }
+
+  const funcionarios = get('funcionarios');
+  funcionarios.push(pessoa);
+  save('funcionarios', funcionarios);
+
+  campos.forEach(id => document.getElementById(id).value = '');
+  render();
+  alert('Funcionário cadastrado!');
 }
 function addAgenda(){
 let x=document.getElementById('atividade'),y=document.getElementById('data');
