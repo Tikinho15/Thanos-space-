@@ -117,5 +117,54 @@ document.getElementById('listaAgenda').innerHTML=a.map(v=>'<p>'+v.nome+' — '+v
 }
 render();
 </script>
+<div id="thanos-login" style="position:fixed;inset:0;background:#090611;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;color:white;font-family:Arial">
+  <div style="width:100%;max-width:360px;background:#171124;padding:28px;border-radius:16px">
+    <h2 style="color:#a855f7;text-align:center">THANOS SPACE</h2>
+    <p style="text-align:center">Acesse sua conta</p>
+    <input id="login-email" type="email" placeholder="Seu e-mail" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box">
+    <input id="login-password" type="password" placeholder="Sua senha" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box">
+    <button onclick="thanosLogin()" style="width:100%;padding:14px;background:#9333ea;color:white;border:0;border-radius:8px;margin-top:12px">ENTRAR</button>
+    <p id="login-message" style="color:#fca5a5;text-align:center"></p>
+  </div>
+</div>
+
+<script>
+const thanosSupabase = window.supabase.createClient(
+  "https://unnbggnfkyxorgylgjim.supabase.co",
+  "sb_publishable_4vBtexaKjJw-gRjLIDmbwg_WiAbpkXX"
+);
+
+async function thanosLogin() {
+  const email = document.getElementById("login-email").value;
+  const password = document.getElementById("login-password").value;
+  const message = document.getElementById("login-message");
+
+  message.textContent = "Verificando acesso...";
+
+  const { error } = await thanosSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "E-mail ou senha incorretos.";
+  }
+}
+
+async function thanosCheckLogin() {
+  const { data } = await thanosSupabase.auth.getSession();
+
+  if (data.session) {
+    document.getElementById("thanos-login").style.display = "none";
+  }
+}
+
+thanosSupabase.auth.onAuthStateChange((event, session) => {
+  document.getElementById("thanos-login").style.display =
+    session ? "none" : "flex";
+});
+
+thanosCheckLogin();
+</script>
 </body>
 </html>
