@@ -1,186 +1,366 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THANOS SPACE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090812;color:#fff;font-family:Arial,sans-serif}
-header{padding:24px;background:#151123;border-bottom:1px solid #7041a5}
-h1{color:#b78aff;margin:0}
-header p{color:#aaa}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:15px;background:#100d1b}
-button{background:#28183d;color:white;border:1px solid #7545a8;padding:12px;border-radius:9px}
-main{padding:20px}
-section{background:#171324;padding:18px;border-radius:12px;margin-bottom:15px}
-h2{color:#c49aff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.card{background:#241a35;padding:18px;border-radius:10px}
-input{width:100%;padding:12px;margin:6px 0;background:#0e0b18;border:1px solid #7041a5;color:white;border-radius:7px}
-.action{background:#8144c9;margin-top:8px}
+header{background:#151123;padding:18px 20px;border-bottom:1px solid #7041a5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+h1{color:#b78aff;margin:0;font-size:25px}
+header p{color:#aaa;margin:5px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px;background:#100d1b;border-bottom:1px solid #302044}
+button{background:#28183d;color:white;border:1px solid #7545a8;padding:12px 15px;border-radius:9px;cursor:pointer}
+button:hover{background:#7540a9}
+button.active{background:#8144c9}
+main{padding:20px;max-width:1100px;margin:auto}
 .page{display:none}
 .page.active{display:block}
+section.panel{background:#171324;padding:20px;border-radius:13px;margin-bottom:16px}
+h2{color:#c49aff}
+h3{color:#c49aff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#241a35;padding:20px;border-radius:12px}
+.card h2{font-size:30px;margin-bottom:0}
+input,select{width:100%;padding:13px;margin:7px 0;background:#0e0b18;border:1px solid #7041a5;color:white;border-radius:7px}
+.action{background:#8144c9;margin-top:10px;width:100%}
+.item{background:#241a35;padding:14px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.item button{margin-top:8px}
+.muted{color:#aaa}
+.danger{background:#672b42;border-color:#a34c69}
+.logout{background:#38243e}
+#login{position:fixed;inset:0;background:#090611;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:380px;background:#171124;padding:28px;border-radius:16px;border:1px solid #7041a5}
+#login h2{text-align:center;color:#b78aff}
+#login button{width:100%;margin-top:12px;background:#8144c9}
+#message{color:#ff9eae;text-align:center}
+@media(max-width:500px){
+header{align-items:flex-start}
+nav button{flex:1;min-width:42%}
+main{padding:12px}
+}
 </style>
 </head>
 <body>
+
+<div id="login">
+ <div class="login-box">
+  <h2>THANOS SPACE</h2>
+  <p style="text-align:center">Gestão operacional inteligente</p>
+  <input id="email" type="email" placeholder="Seu e-mail">
+  <input id="password" type="password" placeholder="Sua senha">
+  <button id="loginButton">ENTRAR</button>
+  <p id="message"></p>
+ </div>
+</div>
+
 <header>
-<h1>THANOS SPACE</h1>
-<p>Gestão operacional inteligente</p>
+ <div>
+  <h1>THANOS SPACE</h1>
+  <p>Gestão operacional inteligente</p>
+ </div>
+ <button class="logout" id="logoutButton">Sair da conta</button>
 </header>
+
 <nav>
-<button onclick="show('inicio')">Dashboard</button>
-<button onclick="show('funcionarios')">Funcionários</button>
-<button onclick="show('clientes')">Clientes e lojas</button>
-<button onclick="show('agenda')">Agenda</button>
-<button onclick="show('presenca')">Presença</button>
-<button onclick="show('relatorios')">Relatórios</button>
+ <button class="active" data-page="inicio">Dashboard</button>
+ <button data-page="funcionarios">Funcionários</button>
+ <button data-page="clientes">Clientes e lojas</button>
+ <button data-page="agenda">Agenda</button>
+ <button data-page="presenca">Presença</button>
+ <button data-page="relatorios">Relatórios</button>
 </nav>
+
 <main>
+
 <section id="inicio" class="page active">
-<h2>Dashboard operacional</h2>
-<div class="cards">
-<div class="card">Funcionários<br><h2 id="total">0</h2></div>
-<div class="card">Clientes<br><h2 id="totalClientes">0</h2></div>
-<div class="card">Presenças<br><h2 id="totalPresencas">0</h2></div>
-</div>
-</section>
-<section id="funcionarios" class="<input id="nome" placeholder="Nome completo">
-<input id="cargo" placeholder="Cargo">
-<input id="cpf" placeholder="CPF">
-<input id="rg" placeholder="RG">
-<input id="nascimento" type="date">
-<input id="telefone" placeholder="Telefone">
-<input id="endereco" placeholder="Endereço completo">
-<input id="pix" placeholder="Chave PIX">
-<button class="action" onclick="add('funcionarios','nome','cargo')">Cadastrar funcionário</button>
-<div id="listaFuncionarios"></div>
-</section>
-<section id="clientes" class="page">
-<h2>Clientes e lojas</h2>
-<input id="cliente" placeholder="Nome do cliente">
-<input id="loja" placeholder="Nome da loja">
-<button class="action" onclick="add('clientes','cliente','loja')">Cadastrar cliente</button>
-<div id="listaClientes"></div>
-</section>
-<section id="agenda" class="page">
-<h2>Agenda operacional</h2>
-<input id="atividade" placeholder="Nome da operação">
-<input id="data" type="date">
-<button class="action" onclick="addAgenda()">Adicionar à agenda</button>
-<div id="listaAgenda"></div>
-</section>
-<section id="presenca" class="page">
-<h2>Controle de presença</h2>
-<input id="presente" placeholder="Nome do funcionário">
-<button class="action" onclick="presenca()">Registrar presença</button>
-<div id="listaPresenca"></div>
-</section>
-<section id="relatorios" class="page">
-<h2>Relatórios</h2>
-<p>Resumo dos cadastros e presenças registrados neste aparelho.</p>
-</section>
-</main>
-<script>
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
-function get(k){return JSON.parse(localStorage.getItem(k)||'[]')}
-function save(k,v){localStorage.setItem(k,JSON.stringify(function addFuncionario(){
-  const campos = ['nome','cargo','cpf','rg','nascimento','telefone','endereco','pix'];
-  const pessoa = {};
-
-  for (const id of campos) {
-    pessoa[id] = document.getElementById(id).value.trim();
-  }
-
-  if (!pessoa.nome || !pessoa.cpf) {
-    return alert('Preencha nome e CPF.');
-  }
-
-  const funcionarios = get('funcionarios');
-  funcionarios.push(pessoa);
-  save('funcionarios', funcionarios);
-
-  campos.forEach(id => document.getElementById(id).value = '');
-  render();
-  alert('Funcionário cadastrado!');
-}
-function addAgenda(){
-let x=document.getElementById('atividade'),y=document.getElementById('data');
-if(!x.value)return alert('Informe a atividade');
-let arr=get('agenda');arr.push({nome:x.value,data:y.value});
-save('agenda',arr);x.value='';render();
-}
-function presenca(){
-let x=document.getElementById('presente');
-if(!x.value)return alert('Informe o nome');
-let arr=get('presencas');arr.push({nome:x.value});
-save('presencas',arr);x.value='';render();
-}
-function render(){
-let f=get('funcionarios'),c=get('clientes'),p=get('presencas'),a=get('agenda');
-document.getElementById('total').textContent=f.length;
-document.getElementById('totalClientes').textContent=c.length;
-document.getElementById('totalPresencas').textContent=p.length;
-document.getElementById('listaFuncionarios').innerHTML=f.map(v=>'<p><b>'+v.nome+'</b><br>Cargo: '+(v.cargo||v.detalhe||'')+'<br>CPF: '+(v.cpf||'')+'<br>RG: '+(v.rg||'')+'<br>Telefone: '+(v.telefone||'')+'<br>Endereço: '+(v.endereco||'')+'<br>PIX: '+(v.pix||'')+'</p>').join('');
-document.getElementById('listaClientes').innerHTML=c.map(v=>'<p>'+v.nome+' — '+v.detalhe+'</p>').join('');
-document.getElementById('listaPresenca').innerHTML=p.map(v=>'<p>✓ '+v.nome+'</p>').join('');
-document.getElementById('listaAgenda').innerHTML=a.map(v=>'<p>'+v.nome+' — '+v.data+'</p>').join('');
-}
-render();
-</script>
-<div id="thanos-login" style="position:fixed;inset:0;background:#090611;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;color:white;font-family:Arial">
-  <div style="width:100%;max-width:360px;background:#171124;padding:28px;border-radius:16px">
-    <h2 style="color:#a855f7;text-align:center">THANOS SPACE</h2>
-    <p style="text-align:center">Acesse sua conta</p>
-    <input id="login-email" type="email" placeholder="Seu e-mail" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box">
-    <input id="login-password" type="password" placeholder="Sua senha" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box">
-    <button onclick="thanosLogin()" style="width:100%;padding:14px;background:#9333ea;color:white;border:0;border-radius:8px;margin-top:12px">ENTRAR</button>
-    <p id="login-message" style="color:#fca5a5;text-align:center"></p>
+ <section class="panel">
+  <h2>Dashboard operacional</h2>
+  <p class="muted">Bem-vindo ao THANOS SPACE</p>
+  <div class="cards">
+   <div class="card">Funcionários<h2 id="total">0</h2></div>
+   <div class="card">Clientes<h2 id="totalClientes">0</h2></div>
+   <div class="card">Presenças<h2 id="totalPresencas">0</h2></div>
+   <div class="card">Operações<h2 id="totalAgenda">0</h2></div>
   </div>
-</div>
+ </section>
+</section>
+
+<section id="funcionarios" class="page">
+ <section class="panel">
+  <h2>Cadastro de funcionários</h2>
+  <form id="employeeForm">
+   <input id="nome" placeholder="Nome completo" required>
+   <input id="cargo" placeholder="Cargo ou função" required>
+   <input id="telefone" placeholder="Telefone">
+   <button class="action" type="submit">Cadastrar funcionário</button>
+  </form>
+ </section>
+ <section class="panel">
+  <h2>Equipe cadastrada</h2>
+  <div id="listaFuncionarios"></div>
+ </section>
+</section>
+
+<section id="clientes" class="page">
+ <section class="panel">
+  <h2>Clientes e lojas</h2>
+  <form id="clientForm">
+   <input id="cliente" placeholder="Nome do cliente" required>
+   <input id="loja" placeholder="Nome da loja" required>
+   <button class="action" type="submit">Cadastrar cliente</button>
+  </form>
+ </section>
+ <section class="panel">
+  <h2>Clientes cadastrados</h2>
+  <div id="listaClientes"></div>
+ </section>
+</section>
+
+<section id="agenda" class="page">
+ <section class="panel">
+  <h2>Agenda operacional</h2>
+  <form id="agendaForm">
+   <input id="atividade" placeholder="Nome da operação" required>
+   <input id="data" type="date" required>
+   <input id="local" placeholder="Local da operação">
+   <button class="action" type="submit">Adicionar à agenda</button>
+  </form>
+ </section>
+ <section class="panel">
+  <h2>Operações agendadas</h2>
+  <div id="listaAgenda"></div>
+ </section>
+</section>
+
+<section id="presenca" class="page">
+ <section class="panel">
+  <h2>Controle de presença</h2>
+  <form id="presenceForm">
+   <select id="presente" required>
+    <option value="">Selecione o funcionário</option>
+   </select>
+   <button class="action" type="submit">Registrar presença</button>
+  </form>
+ </section>
+ <section class="panel">
+  <h2>Presenças registradas</h2>
+  <div id="listaPresenca"></div>
+ </section>
+</section>
+
+<section id="relatorios" class="page">
+ <section class="panel">
+  <h2>Relatórios operacionais</h2>
+  <div id="resumo"></div>
+  <button class="action" id="exportButton">Exportar relatório CSV</button>
+ </section>
+</section>
+
+</main>
 
 <script>
-const thanosSupabase = window.supabase.createClient(
-  "https://unnbggnfkyxorgylgjim.supabase.co",
-  "sb_publishable_4vBtexaKjJw-gRjLIDmbwg_WiAbpkXX"
-);
+const SUPABASE_URL = "https://unnbggnfkyxorgylgjim.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4vBtexaKjJw-gRjLIDmbwg_WiAbpkXX";
 
-async function thanosLogin() {
-  const email = document.getElementById("login-email").value;
-  const password = document.getElementById("login-password").value;
-  const message = document.getElementById("login-message");
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-  message.textContent = "Verificando acesso...";
-
-  const { error } = await thanosSupabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "E-mail ou senha incorretos.";
-  }
+function get(key){
+ try{return JSON.parse(localStorage.getItem("thanos_"+key)||"[]")}
+ catch{return []}
 }
 
-async function thanosCheckLogin() {
-  const { data } = await thanosSupabase.auth.getSession();
-
-  if (data.session) {
-    document.getElementById("thanos-login").style.display = "none";
-  }
+function save(key,value){
+ localStorage.setItem("thanos_"+key,JSON.stringify(value));
 }
 
-thanosSupabase.auth.onAuthStateChange((event, session) => {
-  document.getElementById("thanos-login").style.display =
-    session ? "none" : "flex";
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function show(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelector('[data-page="'+page+'"]').classList.add("active");
+ render();
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>show(button.dataset.page));
 });
 
-thanosCheckLogin();
+async function checkLogin(){
+ const {data,error}=await db.auth.getSession();
+ document.getElementById("login").style.display=
+ (!error&&data.session)?"none":"flex";
+}
+
+document.getElementById("loginButton").addEventListener("click",async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ if(!email||!password){
+  message.textContent="Informe e-mail e senha.";
+  return;
+ }
+ message.textContent="Verificando acesso...";
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  message.textContent="Não foi possível entrar. Confira seus dados.";
+ }else{
+  message.textContent="";
+  document.getElementById("login").style.display="none";
+  render();
+ }
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ await db.auth.signOut();
+ document.getElementById("login").style.display="flex";
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+ document.getElementById("login").style.display=session?"none":"flex";
+});
+
+document.getElementById("employeeForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const pessoa={
+  id:Date.now(),
+  nome:document.getElementById("nome").value.trim(),
+  cargo:document.getElementById("cargo").value.trim(),
+  telefone:document.getElementById("telefone").value.trim()
+ };
+ if(!pessoa.nome||!pessoa.cargo)return;
+ const lista=get("funcionarios");
+ lista.push(pessoa);
+ save("funcionarios",lista);
+ e.target.reset();
+ render();
+ alert("Funcionário cadastrado com sucesso!");
+});
+
+document.getElementById("clientForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const item={
+  id:Date.now(),
+  nome:document.getElementById("cliente").value.trim(),
+  loja:document.getElementById("loja").value.trim()
+ };
+ const lista=get("clientes");
+ lista.push(item);
+ save("clientes",lista);
+ e.target.reset();
+ render();
+ alert("Cliente cadastrado com sucesso!");
+});
+
+document.getElementById("agendaForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const item={
+  id:Date.now(),
+  nome:document.getElementById("atividade").value.trim(),
+  data:document.getElementById("data").value,
+  local:document.getElementById("local").value.trim()
+ };
+ const lista=get("agenda");
+ lista.push(item);
+ save("agenda",lista);
+ e.target.reset();
+ render();
+ alert("Operação adicionada à agenda!");
+});
+
+document.getElementById("presenceForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const nome=document.getElementById("presente").value;
+ if(!nome)return;
+ const lista=get("presencas");
+ lista.push({id:Date.now(),nome,data:new Date().toLocaleString("pt-BR")});
+ save("presencas",lista);
+ e.target.reset();
+ render();
+ alert("Presença registrada!");
+});
+
+function removeItem(key,id){
+ if(!confirm("Deseja realmente excluir este registro?"))return;
+ save(key,get(key).filter(item=>item.id!==id));
+ render();
+}
+
+function render(){
+ const f=get("funcionarios");
+ const c=get("clientes");
+ const p=get("presencas");
+ const a=get("agenda");
+
+ document.getElementById("total").textContent=f.length;
+ document.getElementById("totalClientes").textContent=c.length;
+ document.getElementById("totalPresencas").textContent=p.length;
+ document.getElementById("totalAgenda").textContent=a.length;
+
+ document.getElementById("listaFuncionarios").innerHTML=
+ f.map(v=>`<div class="item"><b>${escapeHTML(v.nome)}</b><br>
+ Cargo: ${escapeHTML(v.cargo)}<br>
+ Telefone: ${escapeHTML(v.telefone)}
+ <br><button class="danger" onclick="removeItem('funcionarios',${v.id})">Excluir</button></div>`).join("")||"Nenhum funcionário cadastrado.";
+
+ document.getElementById("listaClientes").innerHTML=
+ c.map(v=>`<div class="item"><b>${escapeHTML(v.nome)}</b><br>
+ Loja: ${escapeHTML(v.loja)}
+ <br><button class="danger" onclick="removeItem('clientes',${v.id})">Excluir</button></div>`).join("")||"Nenhum cliente cadastrado.";
+
+ document.getElementById("listaAgenda").innerHTML=
+ a.map(v=>`<div class="item"><b>${escapeHTML(v.nome)}</b><br>
+ Data: ${escapeHTML(v.data)}<br>
+ Local: ${escapeHTML(v.local)}
+ <br><button class="danger" onclick="removeItem('agenda',${v.id})">Excluir</button></div>`).join("")||"Nenhuma operação agendada.";
+
+ document.getElementById("listaPresenca").innerHTML=
+ p.map(v=>`<div class="item">✓ ${escapeHTML(v.nome)}<br>
+ ${escapeHTML(v.data)}
+ <br><button class="danger" onclick="removeItem('presencas',${v.id})">Excluir</button></div>`).join("")||"Nenhuma presença registrada.";
+
+ document.getElementById("presente").innerHTML=
+ '<option value="">Selecione o funcionário</option>'+
+ f.map(v=>`<option value="${escapeHTML(v.nome)}">${escapeHTML(v.nome)}</option>`).join("");
+
+ document.getElementById("resumo").innerHTML=
+ `<p>Funcionários: ${f.length}</p>
+ <p>Clientes: ${c.length}</p>
+ <p>Operações: ${a.length}</p>
+ <p>Presenças: ${p.length}</p>`;
+}
+
+document.getElementById("exportButton").addEventListener("click",()=>{
+ const dados=[
+ ["Tipo","Nome","Detalhes"],
+ ...get("funcionarios").map(v=>["Funcionário",v.nome,v.cargo]),
+ ...get("clientes").map(v=>["Cliente",v.nome,v.loja]),
+ ...get("agenda").map(v=>["Operação",v.nome,v.data+" "+v.local]),
+ ...get("presencas").map(v=>["Presença",v.nome,v.data])
+ ];
+ const csv="\uFEFF"+dados.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="relatorio-thanos-space.csv";
+ link.click();
+ URL.revokeObjectURL(url);
+});
+
+render();
+checkLogin();
 </script>
 </body>
 </html>
