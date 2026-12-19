@@ -126,7 +126,7 @@ let f=get('funcionarios'),c=get('clientes'),p=get('presencas'),a=get('agenda');
 document.getElementById('total').textContent=f.length;
 document.getElementById('totalClientes').textContent=c.length;
 document.getElementById('totalPresencas').textContent=p.length;
-document.getElementById('listaFuncionarios').innerHTML=f.map(v=>'<p>'+v.nome+' — '+v.detalhe+'</p>').join('');
+document.getElementById('listaFuncionarios').innerHTML=f.map(v=>'<p><b>'+v.nome+'</b><br>Cargo: '+(v.cargo||v.detalhe||'')+'<br>CPF: '+(v.cpf||'')+'<br>RG: '+(v.rg||'')+'<br>Telefone: '+(v.telefone||'')+'<br>Endereço: '+(v.endereco||'')+'<br>PIX: '+(v.pix||'')+'</p>').join('');
 document.getElementById('listaClientes').innerHTML=c.map(v=>'<p>'+v.nome+' — '+v.detalhe+'</p>').join('');
 document.getElementById('listaPresenca').innerHTML=p.map(v=>'<p>✓ '+v.nome+'</p>').join('');
 document.getElementById('listaAgenda').innerHTML=a.map(v=>'<p>'+v.nome+' — '+v.data+'</p>').join('');
