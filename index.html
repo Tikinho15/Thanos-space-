@@ -1,366 +1,435 @@
-
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THANOS SPACE</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090812;color:#fff;font-family:Arial,sans-serif}
-header{background:#151123;padding:18px 20px;border-bottom:1px solid #7041a5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
-h1{color:#b78aff;margin:0;font-size:25px}
-header p{color:#aaa;margin:5px 0 0}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px;background:#100d1b;border-bottom:1px solid #302044}
-button{background:#28183d;color:white;border:1px solid #7545a8;padding:12px 15px;border-radius:9px;cursor:pointer}
-button:hover{background:#7540a9}
-button.active{background:#8144c9}
-main{padding:20px;max-width:1100px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-section.panel{background:#171324;padding:20px;border-radius:13px;margin-bottom:16px}
-h2{color:#c49aff}
-h3{color:#c49aff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.card{background:#241a35;padding:20px;border-radius:12px}
-.card h2{font-size:30px;margin-bottom:0}
-input,select{width:100%;padding:13px;margin:7px 0;background:#0e0b18;border:1px solid #7041a5;color:white;border-radius:7px}
-.action{background:#8144c9;margin-top:10px;width:100%}
-.item{background:#241a35;padding:14px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
-.item button{margin-top:8px}
-.muted{color:#aaa}
-.danger{background:#672b42;border-color:#a34c69}
-.logout{background:#38243e}
-#login{position:fixed;inset:0;background:#090611;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{width:100%;max-width:380px;background:#171124;padding:28px;border-radius:16px;border:1px solid #7041a5}
-#login h2{text-align:center;color:#b78aff}
-#login button{width:100%;margin-top:12px;background:#8144c9}
-#message{color:#ff9eae;text-align:center}
-@media(max-width:500px){
-header{align-items:flex-start}
-nav button{flex:1;min-width:42%}
-main{padding:12px}
-}
-</style>
-</head>
-<body>
-
-<div id="login">
- <div class="login-box">
-  <h2>THANOS SPACE</h2>
-  <p style="text-align:center">Gestão operacional inteligente</p>
-  <input id="email" type="email" placeholder="Seu e-mail">
-  <input id="password" type="password" placeholder="Sua senha">
-  <button id="loginButton">ENTRAR</button>
-  <p id="message"></p>
- </div>
-</div>
-
-<header>
- <div>
-  <h1>THANOS SPACE</h1>
-  <p>Gestão operacional inteligente</p>
- </div>
- <button class="logout" id="logoutButton">Sair da conta</button>
-</header>
-
-<nav>
- <button class="active" data-page="inicio">Dashboard</button>
- <button data-page="funcionarios">Funcionários</button>
- <button data-page="clientes">Clientes e lojas</button>
- <button data-page="agenda">Agenda</button>
- <button data-page="presenca">Presença</button>
- <button data-page="relatorios">Relatórios</button>
-</nav>
-
-<main>
-
-<section id="inicio" class="page active">
- <section class="panel">
-  <h2>Dashboard operacional</h2>
-  <p class="muted">Bem-vindo ao THANOS SPACE</p>
-  <div class="cards">
-   <div class="card">Funcionários<h2 id="total">0</h2></div>
-   <div class="card">Clientes<h2 id="totalClientes">0</h2></div>
-   <div class="card">Presenças<h2 id="totalPresencas">0</h2></div>
-   <div class="card">Operações<h2 id="totalAgenda">0</h2></div>
-  </div>
- </section>
-</section>
-
-<section id="funcionarios" class="page">
- <section class="panel">
-  <h2>Cadastro de funcionários</h2>
-  <form id="employeeForm">
-   <input id="nome" placeholder="Nome completo" required>
-   <input id="cargo" placeholder="Cargo ou função" required>
-   <input id="telefone" placeholder="Telefone">
-   <button class="action" type="submit">Cadastrar funcionário</button>
-  </form>
- </section>
- <section class="panel">
-  <h2>Equipe cadastrada</h2>
-  <div id="listaFuncionarios"></div>
- </section>
-</section>
-
-<section id="clientes" class="page">
- <section class="panel">
-  <h2>Clientes e lojas</h2>
-  <form id="clientForm">
-   <input id="cliente" placeholder="Nome do cliente" required>
-   <input id="loja" placeholder="Nome da loja" required>
-   <button class="action" type="submit">Cadastrar cliente</button>
-  </form>
- </section>
- <section class="panel">
-  <h2>Clientes cadastrados</h2>
-  <div id="listaClientes"></div>
- </section>
-</section>
-
-<section id="agenda" class="page">
- <section class="panel">
-  <h2>Agenda operacional</h2>
-  <form id="agendaForm">
-   <input id="atividade" placeholder="Nome da operação" required>
-   <input id="data" type="date" required>
-   <input id="local" placeholder="Local da operação">
-   <button class="action" type="submit">Adicionar à agenda</button>
-  </form>
- </section>
- <section class="panel">
-  <h2>Operações agendadas</h2>
-  <div id="listaAgenda"></div>
- </section>
-</section>
-
-<section id="presenca" class="page">
- <section class="panel">
-  <h2>Controle de presença</h2>
-  <form id="presenceForm">
-   <select id="presente" required>
-    <option value="">Selecione o funcionário</option>
-   </select>
-   <button class="action" type="submit">Registrar presença</button>
-  </form>
- </section>
- <section class="panel">
-  <h2>Presenças registradas</h2>
-  <div id="listaPresenca"></div>
- </section>
-</section>
-
-<section id="relatorios" class="page">
- <section class="panel">
-  <h2>Relatórios operacionais</h2>
-  <div id="resumo"></div>
-  <button class="action" id="exportButton">Exportar relatório CSV</button>
- </section>
-</section>
-
-</main>
-
 <script>
-const SUPABASE_URL = "https://unnbggnfkyxorgylgjim.supabase.co";
-const SUPABASE_KEY = "sb_publishable_4vBtexaKjJw-gRjLIDmbwg_WiAbpkXX";
+'use strict';
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL='https://unnbggnfkyxorgylgjim.supabase.co';
+const SUPABASE_KEY='sb_publishable_4vBtexaKjJw-gRjLIDmbwg_WiAbpkXX';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-function get(key){
- try{return JSON.parse(localStorage.getItem("thanos_"+key)||"[]")}
- catch{return []}
+const state={
+session:null,
+profile:null,
+role:null,
+colaboradores:[],
+clientes:[],
+lojas:[],
+operacoes:[],
+presencas:[]
+};
+
+const $=id=>document.getElementById(id);
+
+const roleNames={
+admin_master:'Admin Master',
+gerente_operacional:'Gerente Operacional',
+supervisor:'Supervisor',
+colaborador:'Colaborador'
+};
+
+function esc(v){
+return String(v??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
 }
 
-function save(key,value){
- localStorage.setItem("thanos_"+key,JSON.stringify(value));
+function message(el,text,isError=true){
+el.textContent=text;
+el.className=isError?'error':'muted';
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- })[c]);
+function canManage(){
+return ['admin_master','gerente_operacional','supervisor'].includes(state.role);
 }
 
-function show(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelector('[data-page="'+page+'"]').classList.add("active");
- render();
+function setPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
 }
 
-document.querySelectorAll("nav button").forEach(button=>{
- button.addEventListener("click",()=>show(button.dataset.page));
+document.querySelectorAll('#mainNav button').forEach(b=>{
+b.addEventListener('click',()=>setPage(b.dataset.page));
 });
 
-async function checkLogin(){
- const {data,error}=await db.auth.getSession();
- document.getElementById("login").style.display=
- (!error&&data.session)?"none":"flex";
+function showSetup(text){
+$('setupNotice').textContent=text;
+$('setupNotice').classList.remove('hidden');
 }
 
-document.getElementById("loginButton").addEventListener("click",async()=>{
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const message=document.getElementById("message");
- if(!email||!password){
-  message.textContent="Informe e-mail e senha.";
-  return;
- }
- message.textContent="Verificando acesso...";
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){
-  message.textContent="Não foi possível entrar. Confira seus dados.";
- }else{
-  message.textContent="";
-  document.getElementById("login").style.display="none";
-  render();
- }
-});
+function clearSetup(){
+$('setupNotice').classList.add('hidden');
+$('setupNotice').textContent='';
+}
 
-document.getElementById("logoutButton").addEventListener("click",async()=>{
- await db.auth.signOut();
- document.getElementById("login").style.display="flex";
-});
+function friendlyError(error){
+const m=error?.message||'Erro desconhecido.';
+if(/row-level security|permission denied|not allowed/i.test(m))
+return 'O Supabase bloqueou esta ação. As políticas de segurança (RLS) ainda precisam ser configuradas para este perfil.';
+if(/does not exist|schema cache/i.test(m))
+return 'A estrutura do banco ainda não possui uma coluna ou tabela necessária. O SQL precisa ser atualizado.';
+return m;
+}
 
-db.auth.onAuthStateChange((event,session)=>{
- document.getElementById("login").style.display=session?"none":"flex";
-});
+async function loadProfile(user){
+const {data,error}=await db.from('profiles')
+.select('id,nome,role')
+.eq('id',user.id)
+.maybeSingle();
 
-document.getElementById("employeeForm").addEventListener("submit",e=>{
- e.preventDefault();
- const pessoa={
-  id:Date.now(),
-  nome:document.getElementById("nome").value.trim(),
-  cargo:document.getElementById("cargo").value.trim(),
-  telefone:document.getElementById("telefone").value.trim()
- };
- if(!pessoa.nome||!pessoa.cargo)return;
- const lista=get("funcionarios");
- lista.push(pessoa);
- save("funcionarios",lista);
- e.target.reset();
- render();
- alert("Funcionário cadastrado com sucesso!");
-});
+if(error)throw error;
 
-document.getElementById("clientForm").addEventListener("submit",e=>{
- e.preventDefault();
- const item={
-  id:Date.now(),
-  nome:document.getElementById("cliente").value.trim(),
-  loja:document.getElementById("loja").value.trim()
- };
- const lista=get("clientes");
- lista.push(item);
- save("clientes",lista);
- e.target.reset();
- render();
- alert("Cliente cadastrado com sucesso!");
-});
+if(!data){
+state.profile=null;
+state.role=null;
+$('userLabel').textContent=user.email||'Conta autenticada';
+$('roleLabel').textContent='Perfil não configurado';
+showSetup('Login realizado, mas não existe um perfil autorizado em public.profiles para esta conta. O sistema não concede Admin Master automaticamente. Configure o perfil com segurança no banco antes de liberar os módulos.');
+return;
+}
 
-document.getElementById("agendaForm").addEventListener("submit",e=>{
- e.preventDefault();
- const item={
-  id:Date.now(),
-  nome:document.getElementById("atividade").value.trim(),
-  data:document.getElementById("data").value,
-  local:document.getElementById("local").value.trim()
- };
- const lista=get("agenda");
- lista.push(item);
- save("agenda",lista);
- e.target.reset();
- render();
- alert("Operação adicionada à agenda!");
-});
+state.profile=data;
+state.role=data.role;
+$('userLabel').textContent=data.nome||user.email||'';
+$('roleLabel').textContent=roleNames[data.role]||'Perfil';
+clearSetup();
+}
 
-document.getElementById("presenceForm").addEventListener("submit",e=>{
- e.preventDefault();
- const nome=document.getElementById("presente").value;
- if(!nome)return;
- const lista=get("presencas");
- lista.push({id:Date.now(),nome,data:new Date().toLocaleString("pt-BR")});
- save("presencas",lista);
- e.target.reset();
- render();
- alert("Presença registrada!");
-});
+async function loadTable(table,columns='*',order='created_at'){
+const q=db.from(table).select(columns);
+const {data,error}=await q.order(order,{ascending:false});
+if(error)throw error;
+return data||[];
+}
 
-function removeItem(key,id){
- if(!confirm("Deseja realmente excluir este registro?"))return;
- save(key,get(key).filter(item=>item.id!==id));
- render();
+async function refreshAll(){
+if(!state.session)return;
+
+try{
+const [f,c,l,a,p]=await Promise.all([
+loadTable('funcionarios'),
+loadTable('clientes'),
+loadTable('lojas'),
+loadTable('operacoes','*,lojas(nome)','data_operacao'),
+loadTable('presencas','*,funcionarios(nome),operacoes(atividade)')
+]);
+
+state.colaboradores=f;
+state.clientes=c;
+state.lojas=l;
+state.operacoes=a;
+state.presencas=p;
+
+$('connectionStatus').textContent='Conectado ao Supabase. Dados carregados do banco.';
+render();
+
+}catch(e){
+$('connectionStatus').textContent='Falha ao carregar dados: '+friendlyError(e);
+showSetup(friendlyError(e)+' Verifique as políticas RLS e se as tabelas do SQL foram criadas.');
+}
 }
 
 function render(){
- const f=get("funcionarios");
- const c=get("clientes");
- const p=get("presencas");
- const a=get("agenda");
+const {
+colaboradores:f,
+clientes:c,
+lojas:l,
+operacoes:a,
+presencas:p
+}=state;
 
- document.getElementById("total").textContent=f.length;
- document.getElementById("totalClientes").textContent=c.length;
- document.getElementById("totalPresencas").textContent=p.length;
- document.getElementById("totalAgenda").textContent=a.length;
+$('totalColaboradores').textContent=f.length;
+$('totalClientes').textContent=c.length;
+$('totalLojas').textContent=l.length;
+$('totalPresencas').textContent=p.length;
+$('totalOperacoes').textContent=a.length;
 
- document.getElementById("listaFuncionarios").innerHTML=
- f.map(v=>`<div class="item"><b>${escapeHTML(v.nome)}</b><br>
- Cargo: ${escapeHTML(v.cargo)}<br>
- Telefone: ${escapeHTML(v.telefone)}
- <br><button class="danger" onclick="removeItem('funcionarios',${v.id})">Excluir</button></div>`).join("")||"Nenhum funcionário cadastrado.";
+$('listaColaboradores').innerHTML=f.map(v=>`
+<div class="item">
+<b>${esc(v.nome)}</b><br>
+<span class="muted">
+CPF: ${esc(v.cpf||'—')} · RG: ${esc(v.rg||'—')}<br>
+Endereço: ${esc(v.endereco||'—')}<br>
+Chave PIX: ${esc(v.chave_pix||'—')}<br>
+Função: ${esc(v.cargo||'Não informada')}
+</span>
+${canManage()?`<br><button class="danger" data-delete="funcionarios" data-id="${esc(v.id)}">Excluir</button>`:''}
+</div>
+`).join('')||'<p class="empty">Nenhum colaborador cadastrado.</p>';
 
- document.getElementById("listaClientes").innerHTML=
- c.map(v=>`<div class="item"><b>${escapeHTML(v.nome)}</b><br>
- Loja: ${escapeHTML(v.loja)}
- <br><button class="danger" onclick="removeItem('clientes',${v.id})">Excluir</button></div>`).join("")||"Nenhum cliente cadastrado.";
+$('listaClientes').innerHTML=c.map(v=>`
+<div class="item">
+<b>${esc(v.nome)}</b>
+${canManage()?`<br><button class="danger" data-delete="clientes" data-id="${esc(v.id)}">Excluir</button>`:''}
+</div>
+`).join('')||'<p class="empty">Nenhum cliente cadastrado.</p>';
 
- document.getElementById("listaAgenda").innerHTML=
- a.map(v=>`<div class="item"><b>${escapeHTML(v.nome)}</b><br>
- Data: ${escapeHTML(v.data)}<br>
- Local: ${escapeHTML(v.local)}
- <br><button class="danger" onclick="removeItem('agenda',${v.id})">Excluir</button></div>`).join("")||"Nenhuma operação agendada.";
+$('listaLojas').innerHTML=l.map(v=>`
+<div class="item">
+<b>${esc(v.nome)}</b><br>
+<span class="muted">
+Filial: ${esc(v.numero_filial||'—')}<br>
+${esc(v.endereco||'Endereço não informado')}
+</span>
+${canManage()?`<br><button class="danger" data-delete="lojas" data-id="${esc(v.id)}">Excluir</button>`:''}
+</div>
+`).join('')||'<p class="empty">Nenhuma loja cadastrada.</p>';
 
- document.getElementById("listaPresenca").innerHTML=
- p.map(v=>`<div class="item">✓ ${escapeHTML(v.nome)}<br>
- ${escapeHTML(v.data)}
- <br><button class="danger" onclick="removeItem('presencas',${v.id})">Excluir</button></div>`).join("")||"Nenhuma presença registrada.";
+$('listaAgenda').innerHTML=a.map(v=>`
+<div class="item">
+<b>${esc(v.atividade)}</b><br>
+Data: ${esc(v.data_operacao||'Não definida')}<br>
+Loja: ${esc(v.lojas?.nome||'Não vinculada')}
+${canManage()?`<br><button class="danger" data-delete="operacoes" data-id="${esc(v.id)}">Excluir</button>`:''}
+</div>
+`).join('')||'<p class="empty">Nenhuma operação agendada.</p>';
 
- document.getElementById("presente").innerHTML=
- '<option value="">Selecione o funcionário</option>'+
- f.map(v=>`<option value="${escapeHTML(v.nome)}">${escapeHTML(v.nome)}</option>`).join("");
+$('listaPresenca').innerHTML=p.map(v=>`
+<div class="item">
+<b>${esc(v.funcionarios?.nome||'Colaborador')}</b><br>
+Status: ${esc(v.status)}<br>
+Operação: ${esc(v.operacoes?.atividade||'Não vinculada')}<br>
+<span class="muted">${new Date(v.created_at).toLocaleString('pt-BR')}</span>
+${canManage()?`<br><button class="danger" data-delete="presencas" data-id="${esc(v.id)}">Excluir</button>`:''}
+</div>
+`).join('')||'<p class="empty">Nenhum registro de presença.</p>';
 
- document.getElementById("resumo").innerHTML=
- `<p>Funcionários: ${f.length}</p>
- <p>Clientes: ${c.length}</p>
- <p>Operações: ${a.length}</p>
- <p>Presenças: ${p.length}</p>`;
+const opts=(items,label)=>items.map(x=>`
+<option value="${esc(x.id)}">${esc(x[label])}</option>
+`).join('');
+
+$('lojaCliente').innerHTML='<option value="">Selecione o cliente</option>'+opts(c,'nome');
+$('operacaoLoja').innerHTML='<option value="">Sem loja vinculada</option>'+opts(l,'nome');
+$('presente').innerHTML='<option value="">Selecione o colaborador</option>'+opts(f,'nome');
+$('presencaOperacao').innerHTML='<option value="">Sem operação vinculada</option>'+opts(a,'atividade');
+
+$('resumo').innerHTML=`
+<p>Colaboradores: ${f.length}</p>
+<p>Clientes: ${c.length}</p>
+<p>Lojas: ${l.length}</p>
+<p>Operações: ${a.length}</p>
+<p>Presenças: ${p.length}</p>
+`;
 }
 
-document.getElementById("exportButton").addEventListener("click",()=>{
- const dados=[
- ["Tipo","Nome","Detalhes"],
- ...get("funcionarios").map(v=>["Funcionário",v.nome,v.cargo]),
- ...get("clientes").map(v=>["Cliente",v.nome,v.loja]),
- ...get("agenda").map(v=>["Operação",v.nome,v.data+" "+v.local]),
- ...get("presencas").map(v=>["Presença",v.nome,v.data])
- ];
- const csv="\uFEFF"+dados.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
- const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const link=document.createElement("a");
- link.href=url;
- link.download="relatorio-thanos-space.csv";
- link.click();
- URL.revokeObjectURL(url);
+async function requireManager(){
+if(!canManage())
+throw new Error('Seu perfil não tem permissão para esta ação.');
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+const btn=$('loginButton');
+btn.disabled=true;
+message($('loginMessage'),'Verificando acesso...',false);
+
+const {data,error}=await db.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
 });
 
-render();
-checkLogin();
+btn.disabled=false;
+
+if(error){
+message($('loginMessage'),'Não foi possível entrar. Confira e-mail e senha.');
+return;
+}
+
+state.session=data.session;
+$('login').classList.add('hidden');
+await startApp(data.session);
+});
+
+$('logoutButton').addEventListener('click',async()=>{
+await db.auth.signOut();
+state.session=null;
+state.profile=null;
+state.role=null;
+$('login').classList.remove('hidden');
+$('password').value='';
+});
+
+async function startApp(session){
+state.session=session;
+try{
+await loadProfile(session.user);
+await refreshAll();
+}catch(e){
+showSetup('Não foi possível carregar o perfil: '+friendlyError(e));
+}
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_OUT'){
+state.session=null;
+$('login').classList.remove('hidden');
+}else if(session){
+state.session=session;
+$('login').classList.add('hidden');
+setTimeout(()=>{
+if(!state.profile)startApp(session);
+},0);
+}
+});
+
+$('employeeForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+try{
+await requireManager();
+
+const payload={
+nome:$('colabNome').value.trim(),
+cpf:$('colabCpf').value.replace(/\D/g,''),
+rg:$('colabRg').value.trim(),
+endereco:$('colabEndereco').value.trim(),
+chave_pix:$('colabPix').value.trim(),
+cargo:$('colabCargo').value.trim()||null
+};
+
+if(payload.cpf.length!==11)
+throw new Error('Informe um CPF com 11 números.');
+
+const {error}=await db.from('funcionarios').insert(payload);
+if(error)throw error;
+
+e.target.reset();
+await refreshAll();
+alert('Colaborador cadastrado com sucesso.');
+
+}catch(err){
+alert(friendlyError(err));
+}
+});
+
+$('storeForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+try{
+await requireManager();
+
+const payload={
+cliente_id:$('lojaCliente').value,
+numero_filial:$('numeroFilial').value.trim(),
+nome:$('lojaNome').value.trim(),
+endereco:$('lojaEndereco').value.trim()
+};
+
+const {error}=await db.from('lojas').insert(payload);
+if(error)throw error;
+
+e.target.reset();
+await refreshAll();
+alert('Loja cadastrada com sucesso.');
+
+}catch(err){
+alert(friendlyError(err));
+}
+});
+
+$('clientForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+try{
+await requireManager();
+
+const {error}=await db.from('clientes').insert({
+nome:$('clienteNome').value.trim()
+});
+
+if(error)throw error;
+
+e.target.reset();
+await refreshAll();
+alert('Cliente cadastrado.');
+
+}catch(err){
+alert(friendlyError(err));
+}
+});
+
+$('agendaForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+try{
+await requireManager();
+
+const payload={
+atividade:$('atividade').value.trim(),
+data_operacao:$('data').value||null,
+loja_id:$('operacaoLoja').value||null
+};
+
+const {error}=await db.from('operacoes').insert(payload);
+if(error)throw error;
+
+e.target.reset();
+await refreshAll();
+alert('Operação adicionada à agenda.');
+
+}catch(err){
+alert(friendlyError(err));
+}
+});
+
+$('presenceForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+try{
+if(!state.session)throw new Error('Entre novamente no sistema.');
+
+const payload={
+funcionario_id:$('presente').value,
+operacao_id:$('presencaOperacao').value||null,
+status:$('presencaStatus').value
+};
+
+const {error}=await db.from('presencas').insert(payload);
+if(error)throw error;
+
+e.target.reset();
+await refreshAll();
+alert('Presença registrada.');
+
+}catch(err){
+alert(friendlyError(err));
+}
+});
+
+document.addEventListener('click',async e=>{
+const b=e.target.closest('[data-delete]');
+if(!b)return;
+
+if(!confirm('Deseja realmente excluir este registro?'))return;
+
+try{
+await requireManager();
+
+const {error}=await db.from(b.dataset.delete)
+.delete()
+.eq('id',b.dataset.id);
+
+if(error)throw error;
+await refreshAll();
+
+}catch(err){
+alert(friendlyError(err));
+}
+});
+
+(async()=>{
+const {data,error}=await db.auth.getSession();
+
+if(!error&&data.session){
+$('login').classList.add('hidden');
+await startApp(data.session);
+}else{
+$('login').classList.remove('hidden');
+$('connectionStatus').textContent='Faça login para conectar ao banco.';
+}
+})();
 </script>
 </body>
 </html>
