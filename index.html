@@ -8,532 +8,109 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#090812;--panel:#171324;--panel2:#241a35;--line:#493064;--purple:#9b5de5;--light:#c49aff;--muted:#aaa4b7;--red:#a94763;--green:#278b68}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% 0,#211333 0,transparent 34%),var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#211333 0,transparent 34%),var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 header{background:#151123eF;padding:17px 20px;border-bottom:1px solid #7041a5;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-h1{color:#c49aff;margin:0;font-size:24px;letter-spacing:2px}
-header p{color:var(--muted);margin:5px 0 0;font-size:13px}
-.header-right{display:flex;align-items:center;gap:12px}
-.user-label{font-size:12px;color:var(--muted)}
+h1{color:#c49aff;margin:0;font-size:24px;letter-spacing:2px}header p{color:var(--muted);margin:5px 0 0;font-size:13px}.header-right{display:flex;align-items:center;gap:12px}.user-label{font-size:12px;color:var(--muted)}
 nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#100d1b;border-bottom:1px solid #302044;position:sticky;top:72px;z-index:4}
-button{background:#28183d;color:white;border:1px solid #7545a8;padding:11px 14px;border-radius:9px;cursor:pointer;font-weight:600}
-button:hover{background:#7540a9}
-button.active{background:#8144c9}
-button:disabled{opacity:.45;cursor:not-allowed}
-.danger{background:#672b42;border-color:#a34c69}
-.secondary{background:#30283c;border-color:#554565}
-.action{background:#8144c9;margin-top:8px;width:100%}
-main{padding:20px;max-width:1200px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-section.panel{background:linear-gradient(145deg,#191426,#151120);border:1px solid #302342;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 12px 30px #0002}
-h2,h3{color:var(--light);margin-top:0}
-.muted,.hint{color:var(--muted);font-size:13px;line-height:1.5}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:linear-gradient(145deg,#2b1c40,#1d172b);padding:18px;border-radius:12px;border:1px solid #493064;color:#d8c9e9}
-.card h2{font-size:30px;margin:8px 0 0}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-label{display:block;color:#d9cce8;font-size:13px;margin:7px 0 3px}
-input,select{width:100%;padding:12px;margin:5px 0;background:#0e0b18;border:1px solid #60417c;color:white;border-radius:7px;min-height:44px}
-input:focus,select:focus{outline:2px solid #9b5de5;border-color:transparent}
-.item{background:#241a35;padding:14px;border:1px solid #3c2a50;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-.item button{margin:8px 6px 0 0}
-.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pill{display:inline-block;border:1px solid #694b83;border-radius:30px;padding:4px 9px;font-size:11px;color:#d7baff}
-.notice{padding:12px;border:1px solid #70502e;background:#2b2117;border-radius:9px;color:#f1d6a5;font-size:13px;line-height:1.5;margin:12px 0}
-.success{border-color:#276b54;background:#14271f;color:#a9e5c9}
-.error{color:#ff9eae}
-.empty{color:var(--muted);padding:12px 0}
-.hidden{display:none!important}
-#login{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#2a1740,#090611 58%);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{width:100%;max-width:390px;background:#171124;padding:28px;border-radius:16px;border:1px solid #7041a5;box-shadow:0 20px 70px #0008}
-.login-box h2{text-align:center;color:#c49aff;letter-spacing:2px}
-.login-box button{width:100%;margin-top:12px;background:#8144c9}
-.crystal{width:56px;height:56px;margin:0 auto 14px;position:relative;transform:rotate(45deg);border:1px solid #b98cff;background:linear-gradient(135deg,#3d176a,#a855f7 50%,#27113f);box-shadow:0 0 25px #9b5de588;animation:spin 16s linear infinite}
-.crystal:after{content:"";position:absolute;width:17px;height:17px;right:-7px;top:-7px;background:#d7baff;border-radius:3px;box-shadow:0 0 18px #c49aff}
-@keyframes spin{to{transform:rotate(405deg)}}
-footer{text-align:center;color:#777083;font-size:12px;padding:22px}
-@media(max-width:600px){
-header{position:static;align-items:flex-start}
-nav{position:static;padding:10px}
-nav button{flex:1;min-width:30%;font-size:12px;padding:10px 7px}
-main{padding:12px}
-.header-right{flex-direction:column;align-items:flex-end}
-.user-label{max-width:130px;text-align:right}
-}
+button{background:#28183d;color:white;border:1px solid #7545a8;padding:11px 14px;border-radius:9px;cursor:pointer;font-weight:600}button:hover{background:#7540a9}button.active{background:#8144c9}button:disabled{opacity:.45;cursor:not-allowed}.danger{background:#672b42;border-color:#a34c69}.secondary{background:#30283c;border-color:#554565}.action{background:#8144c9;margin-top:8px;width:100%}
+main{padding:20px;max-width:1200px;margin:auto}.page{display:none}.page.active{display:block}section.panel{background:linear-gradient(145deg,#191426,#151120);border:1px solid #302342;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 12px 30px #0002}h2,h3{color:var(--light);margin-top:0}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card{background:linear-gradient(145deg,#2b1c40,#1d172b);padding:18px;border-radius:12px;border:1px solid #493064;color:#d8c9e9}.card h2{font-size:30px;margin:8px 0 0}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}label{display:block;color:#d9cce8;font-size:13px;margin:7px 0 3px}input,select{width:100%;padding:12px;margin:5px 0;background:#0e0b18;border:1px solid #60417c;color:white;border-radius:7px;min-height:44px}input:focus,select:focus{outline:2px solid #9b5de5;border-color:transparent}.item{background:#241a35;padding:14px;border:1px solid #3c2a50;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}.item button{margin:8px 6px 0 0}.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{display:inline-block;border:1px solid #694b83;border-radius:30px;padding:4px 9px;font-size:11px;color:#d7baff}.notice{padding:12px;border:1px solid #70502e;background:#2b2117;border-radius:9px;color:#f1d6a5;font-size:13px;line-height:1.5;margin:12px 0}.success{border-color:#276b54;background:#14271f;color:#a9e5c9}.error{color:#ff9eae}.empty{color:var(--muted);padding:12px 0}.hidden{display:none!important}
+#login{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#2a1740,#090611 58%);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}.login-box{width:100%;max-width:390px;background:#171124;padding:28px;border-radius:16px;border:1px solid #7041a5;box-shadow:0 20px 70px #0008}.login-box h2{text-align:center;color:#c49aff;letter-spacing:2px}.login-box button{width:100%;margin-top:12px;background:#8144c9}.crystal{width:56px;height:56px;margin:0 auto 14px;position:relative;transform:rotate(45deg);border:1px solid #b98cff;background:linear-gradient(135deg,#3d176a,#a855f7 50%,#27113f);box-shadow:0 0 25px #9b5de588;animation:spin 16s linear infinite}.crystal:after{content:"";position:absolute;width:17px;height:17px;right:-7px;top:-7px;background:#d7baff;border-radius:3px;box-shadow:0 0 18px #c49aff}@keyframes spin{to{transform:rotate(405deg)}}footer{text-align:center;color:#777083;font-size:12px;padding:22px}
+@media(max-width:600px){header{position:static;align-items:flex-start}nav{position:static;padding:10px}nav button{flex:1;min-width:30%;font-size:12px;padding:10px 7px}main{padding:12px}.header-right{flex-direction:column;align-items:flex-end}.user-label{max-width:130px;text-align:right}}
 </style>
 </head>
 <body>
-
-<div id="login">
-<div class="login-box">
-<div class="crystal"></div>
-<h2>THANOS SPACE</h2>
-<p class="muted" style="text-align:center">Gestão operacional inteligente</p>
-<form id="loginForm">
-<label for="email">E-mail</label>
-<input id="email" type="email" autocomplete="username" placeholder="Seu e-mail" required>
-<label for="password">Senha</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
-<button id="loginButton" type="submit">ENTRAR</button>
-</form>
-<p id="loginMessage" class="error" role="alert"></p>
-</div>
-</div>
-
-<header>
-<div>
-<h1>THANOS SPACE</h1>
-<p>Sempre em movimento, como a Joia do Espaço.</p>
-</div>
-<div class="header-right">
-<span id="userLabel" class="user-label"></span>
-<button class="secondary" id="logoutButton">Sair da conta</button>
-</div>
-</header>
-
-<nav id="mainNav">
-<button class="active" data-page="inicio">Dashboard</button>
-<button data-page="colaboradores">Colaboradores</button>
-<button data-page="clientes">Clientes</button>
-<button data-page="lojas">Lojas</button>
-<button data-page="agenda">Agenda</button>
-<button data-page="presenca">Presença</button>
-</nav>
-
+<div id="login"><div class="login-box"><div class="crystal"></div><h2>THANOS SPACE</h2><p class="muted" style="text-align:center">Gestão operacional inteligente</p><form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="Seu e-mail" required><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required><button id="loginButton" type="submit">ENTRAR
+</button></form><p id="loginMessage" class="error" role="alert"></p></div></div>
+<header><div><h1>THANOS SPACE</h1><p>Sempre em movimento, como a Joia do Espaço.</p></div><div class="header-right"><span id="userLabel" class="user-label"></span><button class="secondary" id="logoutButton">Sair da conta</button></div></header>
+<nav id="mainNav"><button class="active" data-page="inicio">Dashboard</button><button data-page="colaboradores">Colaboradores</button><button data-page="clientes">Clientes</button><button data-page="lojas">Lojas</button><button data-page="agenda">Agenda</button><button data-page="presenca">Presença</button></nav>
 <main>
+<section id="inicio" class="page active"><section class="panel"><div class="row-between"><div><h2>Dashboard operacional</h2><p class="muted">Visão geral da operação</p></div><span class="pill" id="roleLabel">Acesso</span></div><div class="cards"><div class="card">Colaboradores<h2 id="totalColaboradores">—</h2></div><div class="card">Clientes<h2 id="totalClientes">—</h2></div><div class="card">Lojas<h2 id="totalLojas">—</h2></div><div class="card">Presenças<h2 id="totalPresencas">—</h2></div><div class="card">Operações<h2 id="totalOperacoes">—</h2></div></div></section><section class="panel"><h3>Status da conexão</h3><p id="connectionStatus" class="muted">Aguardando autenticação...</p><div id="setupNotice" class="notice hidden"></div></section></section>
+<section id="colaboradores" class="page"><section class="panel"><h2>Cadastro de colaboradores</h2><form id="employeeForm"><div class="form-grid"><div><label for="colabNome">Nome completo</label><input id="colabNome" required maxlength="150" autocomplete="name"></div><div><label for="colabCpf">CPF</label><input id="colabCpf" required maxlength="14" inputmode="numeric" placeholder="000.000.000-00"></div><div><label for="colabRg">RG</label><input id="colabRg" required maxlength="30"></div><div><label for="colabEndereco">Endereço completo</label><input id="colabEndereco" required maxlength="250" autocomplete="street-address"></div><div><label for="colabPix">Chave PIX</label><input id="colabPix" required maxlength="150" placeholder="CPF, e-mail, telefone ou chave aleatória"></div><div><label for="colabCargo">Cargo / função (opcional)</label><input id="colabCargo" maxlength="100"></div></div><button class="action" type="submit">Cadastrar colaborador</button></form></section><section class="panel"><h3>Colaboradores cadastrados</h3><div id="listaColaboradores" class="empty">Carregando...</div></section></section>
+<section id="clientes" class="page"><section class="panel"><h2>Cadastro de clientes</h2><form id="clientForm"><label for="clienteNome">Nome do cliente</label><input id="clienteNome" required maxlength="150"><button class="action" type="submit">Cadastrar cliente</button></form></section><section class="panel"><h3>Clientes cadastrados</h3><div id="listaClientes" class="empty">Carregando...</div></section></section>
+<section id="lojas" class="page"><section class="panel"><h2>Cadastro de lojas</h2><form id="storeForm"><div class="form-grid"><div><label for="lojaCliente">Cliente vinculado</label><select id="lojaCliente" required><option value="">Selecione o cliente</option></select></div><div><label for="numeroFilial">Número da filial</label><input id="numeroFilial" required></div><div><label for="lojaNome">Nome da loja</label><input id="lojaNome" required></div><div><label for="lojaEndereco">Endereço completo</label><input id="lojaEndereco" required></div></div><button class="action" type="submit">Cadastrar loja</button></form></section><section class="panel"><h3>Lojas cadastradas</h3><div id="listaLojas" class="empty">Carregando...</div></section></section>
+<section id="agenda" class="page"><section class="panel"><h2>Agenda operacional</h2><form id="agendaForm"><div class="form-grid"><div><label for="atividade">Nome da operação</label><input id="atividade" required maxlength="180"></div><div><label for="data">Data da operação</label><input id="data" type="date" required></div><div><label for="operacaoLoja">Loja</label><select id="operacaoLoja"><option value="">Sem loja vinculada</option></select></div></div><button class="action" type="submit">Adicionar à agenda</button></form></section><section class="panel"><h3>Operações agendadas</h3><div id="listaAgenda" class="empty">Carregando...</div></section></section>
+<section id="presenca" class="page"><section class="panel"><h2>Controle de presença</h2><form id="presenceForm"><div class="form-grid"><div><label for="presente">Colaborador</label><select id="presente" required><option value="">Selecione o colaborador</option></select></div><div><label for="presencaOperacao">Operação</label><select id="presencaOperacao"><option value="">Sem operação vinculada</option></select></div><div><label for="presencaStatus">Status</label><select id="presencaStatus"><option value="presente">Presente</option><option value="falta">Falta</option><option value="atrasado
+</div></div><button class="action" type="submit">Registrar presença</button></form></section><section class="panel"><h3>Registros de presença</h3><div id="listaPresenca" class="empty">Carregando...</div></section></section>
 
-<section id="inicio" class="page active">
-<section class="panel">
-<div class="row-between">
-<div>
-<h2>Dashboard operacional</h2>
-<p class="muted">Visão geral da operação</p>
-</div>
-<span class="pill" id="roleLabel">Acesso</span>
-</div>
-<div class="cards">
-<div class="card">Colaboradores<h2 id="totalColaboradores">—</h2></div>
-<div class="card">Clientes<h2 id="totalClientes">—</h2></div>
-<div class="card">Lojas<h2 id="totalLojas">—</h2></div>
-<div class="card">Presenças<h2 id="totalPresencas">—</h2></div>
-<div class="card">Operações<h2 id="totalOperacoes">—</h2></div>
-</div>
-</section>
-<section class="panel">
-<h3>Status da conexão</h3>
-<p id="connectionStatus" class="muted">Aguardando autenticação...</p>
-<div id="setupNotice" class="notice hidden"></div>
-</section>
-</section>
-
-<section id="colaboradores" class="page">
-<section class="panel">
-<h2>Cadastro de colaboradores</h2>
-<form id="employeeForm">
-<div class="form-grid">
-<div><label for="colabNome">Nome completo</label><input id="colabNome" required maxlength="150" autocomplete="name"></div>
-<div><label for="colabCpf">CPF</label><input id="colabCpf" required maxlength="14" inputmode="numeric" placeholder="000.000.000-00"></div>
-<div><label for="colabRg">RG</label><input id="colabRg" required maxlength="30"></div>
-<div><label for="colabEndereco">Endereço completo</label><input id="colabEndereco" required maxlength="250" autocomplete="street-address"></div>
-<div><label for="colabPix">Chave PIX</label><input id="colabPix" required maxlength="150" placeholder="CPF, e-mail, telefone ou chave aleatória"></div>
-<div><label for="colabCargo">Cargo / função (opcional)</label><input id="colabCargo" maxlength="100"></div>
-</div>
-<button class="action" type="submit">Cadastrar colaborador</button>
-</form>
-</section>
-<section class="panel">
-<h3>Colaboradores cadastrados</h3>
-<div id="listaColaboradores" class="empty">Carregando...</div>
-</section>
-</section>
-
-<section id="clientes" class="page">
-<section class="panel">
-<h2>Cadastro de clientes</h2>
-<form id="clientForm">
-<label for="clienteNome">Nome do cliente</label>
-<input id="clienteNome" required maxlength="150">
-<button class="action" type="submit">Cadastrar cliente</button>
-</form>
-</section>
-<section class="panel">
-<h3>Clientes cadastrados</h3>
-<div id="listaClientes" class="empty">Carregando...</div>
-</section>
-</section>
-
-<section id="lojas" class="page">
-<section class="panel">
-<h2>Cadastro de lojas</h2>
-<form id="storeForm">
-<div class="form-grid">
-<div>
-<label for="lojaCliente">Cliente vinculado</label>
-<select id="lojaCliente" required><option value="">Selecione o cliente</option></select>
-</div>
-<div><label for="numeroFilial">Número da filial</label><input id="numeroFilial" required></div>
-<div><label for="lojaNome">Nome da loja</label><input id="lojaNome" required></div>
-<div><label for="lojaEndereco">Endereço completo</label><input id="lojaEndereco" required></div>
-</div>
-<button class="action" type="submit">Cadastrar loja</button>
-</form>
-</section>
-<section class="panel">
-<h3>Lojas cadastradas</h3>
-<div id="listaLojas" class="empty">Carregando...</div>
-</section>
-</section>
-
-<section id="agenda" class="page">
-<section class="panel">
-<h2>Agenda operacional</h2>
-<form id="agendaForm">
-<div class="form-grid">
-<div><label for="atividade">Nome da operação</label><input id="atividade" required maxlength="180"></div>
-<div><label for="data">Data da operação</label><input id="data" type="date" required></div>
-<div>
-<label for="operacaoLoja">Loja</label>
-<select id="operacaoLoja"><option value="">Sem loja vinculada</option></select>
-</div>
-</div>
-<button class="action" type="submit">Adicionar à agenda</button>
-</form>
-</section>
-<section class="panel">
-<h3>Operações agendadas</h3>
-<div id="listaAgenda" class="empty">Carregando...</div>
-</section>
-</section>
-
-<section id="presenca" class="page">
-<section class="panel">
-<h2>Controle de presença</h2>
-<form id="presenceForm">
-<div class="form-grid">
-<div>
-<label for="presente">Colaborador</label>
-<select id="presente" required><option value="">Selecione o colaborador</option></select>
-</div>
-<div>
-<label for="presencaOperacao">Operação</label>
-<select id="presencaOperacao"><option value="">Sem operação vinculada</option></select>
-</div>
-<div>
-<label for="presencaStatus">Status</label>
-<select id="presencaStatus">
-<option value="presente">Presente</option>
-<option value="falta">Falta</option>
-<option value="atrasado">Atrasado</option>
-</select>
-</div>
-</div>
-<button class="action" type="submit">Registrar presença</button>
-</form>
-</section>
-<section class="panel">
-<h3>Registros de presença</h3>
-<div id="listaPresenca" class="empty">Carregando...</div>
-</section>
-</section>
-
-<section class="panel">
-<h3>Resumo</h3>
-<div id="resumo" class="muted">Aguardando dados...</div>
-</section>
-
-</main>
-
-<footer>THANOS SPACE — Gestão operacional</footer>
-
+</main><footer>THANOS SPACE · Sempre em movimento, como a Joia do Espaço.</footer>
 <script>
+'use strict';
 const SUPABASE_URL='https://unnbggnfkyxorgylgjim.supabase.co';
 const SUPABASE_KEY='sb_publishable_4vBtexaKjJw-gRjLIDmbwg_WiAbpkXX';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);
 const state={session:null,profile:null,role:null,colaboradores:[],clientes:[],lojas:[],operacoes:[],presencas:[]};
+const $=id=>document.getElementById(id);
 const roleNames={admin_master:'Admin Master',gerente_operacional:'Gerente Operacional',supervisor:'Supervisor',colaborador:'Colaborador'};
-
-function esc(v){
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function message(el,text,isError=true){
-el.textContent=text;
-el.className=isError?'error':'muted';
-}
-function canManage(){
-return ['admin_master','gerente_operacional','supervisor'].includes(state.role);
-}
-function setPage(page){
-document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
-document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function message(el,text,isError=true){el.textContent=text;el.className=isError?'error':'muted';}
+function canManage(){return ['admin_master','gerente_operacional','supervisor'].includes(state.role);}
+function setPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
 document.querySelectorAll('#mainNav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
-
-function showSetup(text){
-$('setupNotice').textContent=text;
-$('setupNotice').classList.remove('hidden');
-}
-function clearSetup(){
-$('setupNotice').classList.add('hidden');
-$('setupNotice').textContent='';
-}
-function friendlyError(error){
-const m=error?.message||'Erro desconhecido.';
-if(/row-level security|permission denied|not allowed/i.test(m))return 'O Supabase bloqueou esta ação. As políticas de segurança (RLS) ainda precisam ser configuradas para este perfil.';
-if(/does not exist|schema cache/i.test(m))return 'A estrutura do banco ainda não possui uma coluna ou tabela necessária. O SQL precisa ser atualizado.';
-return m;
-}
-
-async function loadProfile(user){
-const {data,error}=await db.from('profiles').select('id,nome,role').eq('id',user.id).maybeSingle();
-if(error)throw error;
-if(!data){
-state.profile=null;
-state.role=null;
-$('userLabel').textContent=user.email||'Conta autenticada';
-$('roleLabel').textContent='Perfil não configurado';
-showSetup('Login realizado, mas não existe um perfil autorizado em public.profiles para esta conta. O sistema não concede Admin Master automaticamente. Configure o perfil com segurança no banco antes de liberar os módulos.');
-return;
-}
-state.profile=data;
-state.role=data.role;
-$('userLabel').textContent=data.nome||user.email||'';
-$('roleLabel').textContent=roleNames[data.role]||'Perfil';
-clearSetup();
-}
-
-async function loadTable(table,columns='*',order='created_at'){
-const q=db.from(table).select(columns);
-const {data,error}=await q.order(order,{ascending:false});
-if(error)throw error;
-return data||[];
-}
-
+function showSetup(text){$('setupNotice').textContent=text;$('setupNotice').classList.remove('hidden');}
+function clearSetup(){$('setupNotice').classList.add('hidden');$('setupNotice').textContent='';}
+function friendlyError(error){const m=error?.message||'Erro desconhecido.';if(/row-level security|permission denied|not allowed/i.test(m))return 'O Supabase bloqueou esta ação. As políticas de segurança (RLS) ainda precisam ser configuradas para este perfil.';if(/does not exist|schema cache/i.test(m))return 'A estrutura do banco ainda não possui uma coluna ou tabela necessária. O SQL precisa ser atualizado.';return m;}
+async function loadProfile(user){const {data,error}=await db.from('profiles').select('id,nome,role').eq('id',user.id).maybeSingle();if(error)throw error;if(!data){state.profile=null;state.role=null;$('userLabel').textContent=user.email||'Conta autenticada';$('roleLabel').textContent='Perfil não configurado';showSetup('Login realizado, mas não existe um perfil autorizado em public.profiles para esta conta. O sistema não concede Admin Master automaticamente. Configure o perfil com segurança no banco antes de liberar os módulos.');return;}state.profile=data;state.role=data.role;$('userLabel').textContent=data.nome||user.email||'';$('roleLabel').textContent=roleNames[data.role]||'Perfil';clearSetup();}
+async function loadTable(table,columns='*',order='created_at'){const q=db.from(table).select(columns);const {data,error}=await q.order(order,{ascending:false});if(error)throw error;return data||[];}
 async function refreshAll(){
-if(!state.session)return;
-try{
-const [f,c,l,a,p]=await Promise.all([
-loadTable('funcionarios'),
-loadTable('clientes'),
-loadTable('lojas'),
-loadTable('operacoes','*,lojas(nome)','data_operacao'),
-loadTable('presencas','*,funcionarios(nome),operacoes(atividade)')
-]);
-state.colaboradores=f;
-state.clientes=c;
-state.lojas=l;
-state.operacoes=a;
-state.presencas=p;
-$('connectionStatus').textContent='Conectado ao Supabase. Dados carregados do banco.';
-render();
-}catch(e){
-$('connectionStatus').textContent='Falha ao carregar dados: '+friendlyError(e);
-showSetup(friendlyError(e)+' Verifique as políticas RLS e se as tabelas do SQL foram criadas.');
+ if(!state.session)return;
+ const jobs=[
+  ['colaboradores','funcionarios','*','created_at'],
+  ['clientes','clientes','*','created_at'],
+  ['lojas','lojas','*','created_at'],
+  ['operacoes','operacoes','*,lojas(nome)','data_operacao'],
+  ['presencas','presencas','*,funcionarios(nome),operacoes(atividade)','created_at']
+ ];
+ const failures=[];
+ await Promise.all(jobs.map(async([key,table,columns,order])=>{
+  try{state[key]=await loadTable(table,columns,order);}
+  catch(err){state[key]=[];failures.push(table+': '+friendlyError(err));}
+ }));
+ render();
+ if(failures.length){$('connectionStatus').textContent='Conectado, mas alguns dados não puderam ser carregados.';showSetup('Falha ao consultar: '+failures.join(' | ')+' Confira as permissões RLS dessas tabelas.');}
+ else{$('connectionStatus').textContent='Conectado ao Supabase. Dados carregados do banco.';if(state.profile)clearSetup();}
 }
-}
-
-function render(){
-const {colaboradores:f,clientes:c,lojas:l,operacoes:a,presencas:p}=state;
-$('totalColaboradores').textContent=f.length;
-$('totalClientes').textContent=c.length;
-$('totalLojas').textContent=l.length;
-$('totalPresencas').textContent=p.length;
-$('totalOperacoes').textContent=a.length;
-
+function render(){const {colaboradores:f,clientes:c,lojas:l,operacoes:a,presencas:p}=state;$('totalColaboradores').textContent=f.length;$('totalClientes').textContent=c.length;$('totalLojas').textContent=l.length;$('totalPresencas').textContent=p.length;$('totalOperacoes').textContent=a.length;
 $('listaColaboradores').innerHTML=f.map(v=>`<div class="item"><b>${esc(v.nome)}</b><br><span class="muted">CPF: ${esc(v.cpf||'—')} · RG: ${esc(v.rg||'—')}<br>Endereço: ${esc(v.endereco||'—')}<br>Chave PIX: ${esc(v.chave_pix||'—')}<br>Função: ${esc(v.cargo||'Não informada')}</span>${canManage()?`<br><button class="danger" data-delete="funcionarios" data-id="${esc(v.id)}">Excluir</button>`:''}</div>`).join('')||'<p class="empty">Nenhum colaborador cadastrado.</p>';
-
 $('listaClientes').innerHTML=c.map(v=>`<div class="item"><b>${esc(v.nome)}</b>${canManage()?`<br><button class="danger" data-delete="clientes" data-id="${esc(v.id)}">Excluir</button>`:''}</div>`).join('')||'<p class="empty">Nenhum cliente cadastrado.</p>';
-
 $('listaLojas').innerHTML=l.map(v=>`<div class="item"><b>${esc(v.nome)}</b><br><span class="muted">Filial: ${esc(v.numero_filial||'—')}<br>${esc(v.endereco||'Endereço não informado')}</span>${canManage()?`<br><button class="danger" data-delete="lojas" data-id="${esc(v.id)}">Excluir</button>`:''}</div>`).join('')||'<p class="empty">Nenhuma loja cadastrada.</p>';
-
 $('listaAgenda').innerHTML=a.map(v=>`<div class="item"><b>${esc(v.atividade)}</b><br>Data: ${esc(v.data_operacao||'Não definida')}<br>Loja: ${esc(v.lojas?.nome||'Não vinculada')}${canManage()?`<br><button class="danger" data-delete="operacoes" data-id="${esc(v.id)}">Excluir</button>`:''}</div>`).join('')||'<p class="empty">Nenhuma operação agendada.</p>';
-
 $('listaPresenca').innerHTML=p.map(v=>`<div class="item"><b>${esc(v.funcionarios?.nome||'Colaborador')}</b><br>Status: ${esc(v.status)}<br>Operação: ${esc(v.operacoes?.atividade||'Não vinculada')}<br><span class="muted">${new Date(v.created_at).toLocaleString('pt-BR')}</span>${canManage()?`<br><button class="danger" data-delete="presencas" data-id="${esc(v.id)}">Excluir</button>`:''}</div>`).join('')||'<p class="empty">Nenhum registro de presença.</p>';
-
-const opts=(items,label)=>items.map(x=>`<option value="${esc(x.id)}">${esc(x[label])}</option>`).join('');
-$('lojaCliente').innerHTML='<option value="">Selecione o cliente</option>'+opts(c,'nome');
-$('operacaoLoja').innerHTML='<option value="">Sem loja vinculada</option>'+opts(l,'nome');
-$('presente').innerHTML='<option value="">Selecione o colaborador</option>'+opts(f,'nome');
-$('presencaOperacao').innerHTML='<option value="">Sem operação vinculada</option>'+opts(a,'atividade');
-
-$('resumo').innerHTML=`<p>Colaboradores: ${f.length}</p><p>Clientes: ${c.length}</p><p>Lojas: ${l.length}</p><p>Operações: ${a.length}</p><p>Presenças: ${p.length}</p>`;
+const opts=(items,label)=>items.map(x=>`<option value="${esc(x.id)}">${esc(x[label])}</option>`).join('');$('lojaCliente').innerHTML='<option value="">Selecione o cliente</option>'+opts(c,'nome');$('operacaoLoja').innerHTML='<option value="">Sem loja vinculada</option>'+opts(l,'nome');$('presente').innerHTML='<option value="">Selecione o colaborador</option>'+opts(f,'nome');$('presencaOperacao').innerHTML='<option value="">Sem operação vinculada</option>'+opts(a,'atividade');
 }
-
-async function requireManager(){
-if(!canManage())throw new Error('Seu perfil não tem permissão para esta ação.');
-}
-
+async function requireManager(){if(!canManage())throw new Error('Seu perfil não tem permissão para esta ação.');}
 $('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const btn=$('loginButton');
-btn.disabled=true;
-message($('loginMessage'),'Verificando acesso...',false);
-const {data,error}=await db.auth.signInWithPassword({
-email:$('email').value.trim(),
-password:$('password').value
+ e.preventDefault();const btn=$('loginButton');btn.disabled=true;message($('loginMessage'),'Verificando acesso...',false);
+ try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;
+  state.session=data.session;$('login').classList.add('hidden');$('connectionStatus').textContent='Login confirmado. Carregando painel...';
+  await startApp(data.session);
+ }catch(err){message($('loginMessage'),'Não foi possível entrar: '+friendlyError(err));$('login').classList.remove('hidden');}
+ finally{btn.disabled=false;}
 });
-btn.disabled=false;
-if(error){
-message($('loginMessage'),'Não foi possível entrar. Confira e-mail e senha.');
-return;
+$('logoutButton').addEventListener('click',async()=>{await db.auth.signOut();state.session=null;state.profile=null;state.role=null;$('login').classList.remove('hidden');$('password').value='';});
+let appStarting=false;
+async function startApp(session){if(appStarting)return;appStarting=true;state.session=session;$('login').classList.add('hidden');$('connectionStatus').textContent='Autenticado. Carregando seus dados...';
+ try{await loadProfile(session.user);await refreshAll();}
+ catch(e){$('connectionStatus').textContent='Login realizado, mas houve uma falha ao iniciar o painel.';showSetup('Falha ao carregar o perfil: '+friendlyError(e));}
+ finally{appStarting=false;}
 }
-state.session=data.session;
-$('login').classList.add('hidden');
-await startApp(data.session);
-});
-
-$('logoutButton').addEventListener('click',async()=>{
-await db.auth.signOut();
-state.session=null;
-state.profile=null;
-state.role=null;
-$('login').classList.remove('hidden');
-$('password').value='';
-});
-
-async function startApp(session){
-state.session=session;
-try{
-await loadProfile(session.user);
-await refreshAll();
-}catch(e){
-showSetup('Não foi possível carregar o perfil: '+friendlyError(e));
-}
-}
-
 db.auth.onAuthStateChange((event,session)=>{
-if(event==='SIGNED_OUT'){
-state.session=null;
-$('login').classList.remove('hidden');
-}else if(session){
-state.session=session;
-$('login').classList.add('hidden');
-setTimeout(()=>{
-if(!state.profile)startApp(session);
-},0);
-}
+ if(event==='SIGNED_OUT'){state.session=null;state.profile=null;state.role=null;$('login').classList.remove('hidden');}
+ else if(event==='SIGNED_IN'&&session){state.session=session;$('login').classList.add('hidden');}
 });
-
-$('employeeForm').addEventListener('submit',async e=>{
-e.preventDefault();
-try{
-await requireManager();
-const payload={
-nome:$('colabNome').value.trim(),
-cpf:$('colabCpf').value.replace(/\D/g,''),
-rg:$('colabRg').value.trim(),
-endereco:$('colabEndereco').value.trim(),
-chave_pix:$('colabPix').value.trim(),
-cargo:$('colabCargo').value.trim()||null
-};
-if(payload.cpf.length!==11)throw new Error('Informe um CPF com 11 números.');
-const {error}=await db.from('funcionarios').insert(payload);
-if(error)throw error;
-e.target.reset();
-await refreshAll();
-alert('Colaborador cadastrado com sucesso.');
-}catch(err){
-alert(friendlyError(err));
-}
-});
-
-$('storeForm').addEventListener('submit',async e=>{
-e.preventDefault();
-try{
-await requireManager();
-const payload={
-cliente_id:$('lojaCliente').value,
-numero_filial:$('numeroFilial').value.trim(),
-nome:$('lojaNome').value.trim(),
-endereco:$('lojaEndereco').value.trim()
-};
-const {error}=await db.from('lojas').insert(payload);
-if(error)throw error;
-e.target.reset();
-await refreshAll();
-alert('Loja cadastrada com sucesso.');
-}catch(err){
-alert(friendlyError(err));
-}
-});
-
-$('clientForm').addEventListener('submit',async e=>{
-e.preventDefault();
-try{
-await requireManager();
-const {error}=await db.from('clientes').insert({nome:$('clienteNome').value.trim()});
-if(error)throw error;
-e.target.reset();
-await refreshAll();
-alert('Cliente cadastrado.');
-}catch(err){
-alert(friendlyError(err));
-}
-});
-
-$('agendaForm').addEventListener('submit',async e=>{
-e.preventDefault();
-try{
-await requireManager();
-const payload={
-atividade:$('atividade').value.trim(),
-data_operacao:$('data').value||null,
-loja_id:$('operacaoLoja').value||null
-};
-const {error}=await db.from('operacoes').insert(payload);
-if(error)throw error;
-e.target.reset();
-await refreshAll();
-alert('Operação adicionada à agenda.');
-}catch(err){
-alert(friendlyError(err));
-}
-});
-
-$('presenceForm').addEventListener('submit',async e=>{
-e.preventDefault();
-try{
-if(!state.session)throw new Error('Entre novamente no sistema.');
-const payload={
-funcionario_id:$('presente').value,
-operacao_id:$('presencaOperacao').value||null,
-status:$('presencaStatus').value
-};
-const {error}=await db.from('presencas').insert(payload);
-if(error)throw error;
-e.target.reset();
-await refreshAll();
-alert('Presença registrada.');
-}catch(err){
-alert(friendlyError(err));
-}
-});
-
-document.addEventListener('click',async e=>{
-const b=e.target.closest('[data-delete]');
-if(!b)return;
-if(!confirm('Deseja realmente excluir este registro?'))return;
-try{
-await requireManager();
-const {error}=await db.from(b.dataset.delete).delete().eq('id',b.dataset.id);
-if(error)throw error;
-await refreshAll();
-}catch(err){
-alert(friendlyError(err));
-}
-});
+$('employeeForm').addEventListener('submit',async e=>{e.preventDefault();try{await requireManager();const payload={nome:$('colabNome').value.trim(),cpf:$('colabCpf').value.replace(/\D/g,''),rg:$('colabRg').value.trim(),endereco:$('colabEndereco').value.trim(),chave_pix:$('colabPix').value.trim(),cargo:$('colabCargo').value.trim()||null};if(payload.cpf.length!==11)throw new Error('Informe um CPF com 11 números.');const {error}=await db.from('funcionarios').insert(payload);if(error)throw error;e.target.reset();await refreshAll();alert('Colaborador cadastrado com sucesso.');}catch(err){alert(friendlyError(err));}});
+$('storeForm').addEventListener('submit',async e=>{e.preventDefault();try{await requireManager();const payload={cliente_id:$('lojaCliente').value,numero_filial:$('numeroFilial').value.trim(),nome:$('lojaNome').value.trim(),endereco:$('lojaEndereco').value.trim()};const {error}=await db.from('lojas').insert(payload);if(error)throw error;e.target.reset();await refreshAll();alert('Loja cadastrada com sucesso.');}catch(err){alert(friendlyError(err));}});
+$('clientForm').addEventListener('submit',async e=>{e.preventDefault();try{await requireManager();const {error}=await db.from('clientes').insert({nome:$('clienteNome').value.trim()});if(error)throw error;e.target.reset();await refreshAll();alert('Cliente cadastrado.');}catch(err){alert(friendlyError(err));}});
+$('agendaForm').addEventListener('submit',async e=>{e.preventDefault();try{await requireManager();const payload={atividade:$('atividade').value.trim(),data_operacao:$('data').value||null,loja_id:$('operacaoLoja').value||null};const {error}=await db.from('operacoes').insert(payload);if(error)throw error;e.target.reset();await refreshAll();alert('Operação adicionada à agenda.');}catch(err){alert(friendlyError(err));}});
+$('presenceForm').addEventListener('submit',async e=>{e.preventDefault();try{if(!state.session)throw new Error('Entre novamente no sistema.');const payload={funcionario_id:$('presente').value,operacao_id:$('presencaOperacao').value||null,status:$('presencaStatus').value};const {error}=await db.from('presencas').insert(payload);if(error)throw error;e.target.reset();await refreshAll();alert('Presença registrada.');}catch(err){alert(friendlyError(err));}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(!confirm('Deseja realmente excluir este registro?'))return;try{await requireManager();const {error}=await db.from(b.dataset.delete).delete().eq('id',b.dataset.id);if(error)throw error;await refreshAll();}catch(err){alert(friendlyError(err));}});
 
 (async()=>{
-const {data,error}=await db.auth.getSession();
-if(!error&&data.session){
-$('login').classList.add('hidden');
-await startApp(data.session);
-}else{
-$('login').classList.remove('hidden');
-$('connectionStatus').textContent='Faça login para conectar ao banco.';
-}
+ try{if(!window.supabase){throw new Error('A biblioteca de conexão não carregou. Verifique sua internet e atualize a página.');}
+  const {data,error}=await db.auth.getSession();if(error)throw error;
+  if(data.session){await startApp(data.session);}else{$('login').classList.remove('hidden');$('connectionStatus').textContent='Faça login para conectar ao banco.';}
+ }catch(err){$('login').classList.remove('hidden');message($('loginMessage'),'Falha ao iniciar: '+friendlyError(err));}
 })();
+window.addEventListener('error',event=>{const msg=event.message||'Erro inesperado no aplicativo.';const el=$('connectionStatus');if(el)el.textContent='Erro no aplicativo: '+msg;});
 </script>
 </body>
-</html>
+</html
